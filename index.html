@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0d0d1a">
+<meta name="description" content="MBTI×ストレス反応 完全版診断。30問・64パターン全対応。恋愛・仕事・お金・回復法まで完全分析。">
+<meta property="og:title" content="MBTI×ストレス反応 完全版診断【PREMIUM ¥500】">
+<meta property="og:description" content="無料版より深い。恋愛・仕事・お金・回復法を64パターン全てに個別作成">
+<meta property="og:type" content="website">
+<title>MBTI×ストレス反応 完全版診断【PREMIUM ¥500】</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d1a;
+  --bg2: #14142a;
+  --card: rgba(255,255,255,0.07);
+  --card-border: rgba(255,255,255,0.12);
+  --card-strong: rgba(255,255,255,0.1);
+  --gold: #f5c842;
+  --gold-dark: #c89d2c;
+  --purple: #9b59b6;
+  --green: #2ecc71;
+  --blue: #3498db;
+  --orange: #e67e22;
+  --red: #ff4444;
+  --cyan: #00bcd4;
+  --white-soft: #e8eaf6;
+  --text: #f0f0f0;
+  --text-dim: #b0b0c0;
+  --muted: #707080;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(ellipse at top, #1a1a3a 0%, var(--bg) 70%);
+  background-attachment: fixed;
+}
+
+/* Animated stars */
+.stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle var(--dur, 4s) infinite ease-in-out;
+  box-shadow: 0 0 4px white;
+}
+
+.star.gold {
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: var(--max-op, 0.8); transform: scale(1); }
+}
+
+.container {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 32px 8px 20px;
+}
+
+.premium-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #1a1a1a;
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  letter-spacing: 0.15em;
+  box-shadow: 0 4px 16px rgba(245,200,66,0.4);
+}
+
+h1 {
+  font-size: clamp(1.4rem, 5.5vw, 2rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+header .subtitle {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* Screen management */
+.screen {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+.screen.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Intro */
+.intro-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.intro-card h2 {
+  font-size: 1.05rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.intro-card p {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.intro-card ul {
+  list-style: none;
+  margin: 14px 0;
+}
+
+.intro-card li {
+  padding: 7px 0;
+  padding-left: 24px;
+  font-size: 0.92rem;
+  color: var(--text);
+  position: relative;
+}
+
+.intro-card li::before {
+  content: '✨';
+  position: absolute;
+  left: 0;
+}
+
+.compare-table {
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 14px 0;
+  font-size: 0.82rem;
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  padding: 4px 0;
+  align-items: center;
+}
+
+.compare-row.header {
+  font-weight: 900;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.compare-row.header .free { color: var(--text-dim); }
+.compare-row.header .premium { color: var(--gold); }
+
+.compare-row .label { color: var(--text-dim); font-size: 0.78rem; text-align: center; }
+.compare-row .val { font-size: 0.85rem; }
+
+.start-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border: none;
+  border-radius: 14px;
+  color: #1a1a1a;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.05em;
+  box-shadow: 0 6px 20px rgba(245,200,66,0.4);
+  transition: transform 0.1s;
+}
+
+.start-btn:active { transform: scale(0.98); }
+
+/* Quiz */
+.quiz-progress-wrap {
+  margin-bottom: 20px;
+}
+
+.quiz-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.quiz-progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--purple));
+  border-radius: 4px;
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px rgba(245,200,66,0.5);
+}
+
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 28px 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: slideQ 0.4s ease;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes slideQ {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.q-number {
+  font-size: 0.78rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+
+.q-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.answer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.answer-btn {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.answer-btn:hover {
+  border-color: var(--gold);
+  background: rgba(245,200,66,0.1);
+  transform: translateX(4px);
+}
+
+.answer-btn:active { transform: scale(0.98); }
+
+.particle {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 8px var(--gold);
+  animation: particleOut 0.9s ease-out forwards;
+  z-index: 1000;
+}
+
+@keyframes particleOut {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+
+/* Loading screen */
+.loading-wrap {
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  min-height: 460px;
+}
+
+.loading-text {
+  color: var(--gold);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 40px;
+  letter-spacing: 0.2em;
+  animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+.loading-subtext {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+
+@keyframes loadingPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.loading-stars {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+.lstar {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--gold);
+  animation: converge 3s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+@keyframes converge {
+  0% { transform: translate(var(--sx), var(--sy)) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  80% { transform: translate(0, 0) scale(0.5); opacity: 0.9; }
+  100% { transform: translate(0, 0) scale(0); opacity: 0; }
+}
+
+/* Result hero */
+.result-hero {
+  background: linear-gradient(135deg, rgba(245,200,66,0.12), rgba(155,89,182,0.08));
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 32px 20px;
+  margin-bottom: 18px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.result-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(245,200,66,0.18) 0%, transparent 50%);
+  animation: pulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.5; }
+}
+
+.premium-label {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #1a1a1a;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 12px;
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.result-hero .label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.result-hero .type-emoji {
+  font-size: 3.2rem;
+  margin: 10px 0;
+  position: relative;
+  text-shadow: 0 0 24px rgba(245,200,66,0.5);
+}
+
+.result-hero .type-code {
+  font-size: clamp(2.6rem, 12vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, var(--gold), white);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  line-height: 1;
+}
+
+.result-hero .type-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-top: 6px;
+  position: relative;
+}
+
+.result-hero .stress-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid var(--stress-color, var(--cyan));
+  color: var(--stress-color, var(--cyan));
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-weight: 900;
+  margin-top: 14px;
+  position: relative;
+}
+
+/* Core message */
+.core-message {
+  background: linear-gradient(135deg, rgba(155,89,182,0.15), rgba(245,200,66,0.08));
+  border: 1px solid var(--purple);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.core-message p { margin-bottom: 10px; }
+.core-message p:last-child { margin-bottom: 0; }
+.core-message .emphasis { color: var(--gold); font-weight: 900; font-style: italic; }
+
+/* Section card */
+.sec-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeInUp 0.6s ease backwards;
+  position: relative;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sec-card .sec-icon {
+  font-size: 2rem;
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  opacity: 0.6;
+}
+
+.sec-card h3 {
+  font-size: 1.15rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+  font-weight: 900;
+  padding-right: 40px;
+}
+
+.sec-card .sec-sub {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+}
+
+.sub-section {
+  margin-bottom: 16px;
+}
+
+.sub-section:last-child { margin-bottom: 0; }
+
+.sub-section h4 {
+  font-size: 0.95rem;
+  color: white;
+  margin-bottom: 8px;
+  font-weight: 900;
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  border-left: 3px solid var(--gold);
+}
+
+.sub-section h4.warn { border-left-color: var(--orange); color: var(--orange); }
+.sub-section h4.danger { border-left-color: var(--red); color: var(--red); }
+.sub-section h4.heart { border-left-color: #ff6b9d; color: #ff6b9d; }
+.sub-section h4.stress { border-left-color: var(--stress-color, var(--cyan)); color: var(--stress-color, var(--cyan)); }
+
+.sub-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sub-section ul li {
+  padding: 8px 0 8px 22px;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  position: relative;
+  color: var(--text);
+}
+
+.sub-section ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.sub-section p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--text);
+  padding: 4px 8px;
+}
+
+.scenario-box {
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+  border-left: 3px solid var(--purple);
+}
+
+.scenario-box .scenario-title {
+  font-size: 0.78rem;
+  color: var(--purple);
+  font-weight: 900;
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+
+/* Future card */
+.future-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.future-item {
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.future-item.asis {
+  background: linear-gradient(135deg, rgba(255,68,68,0.1), rgba(255,68,68,0.02));
+  border: 1px solid var(--red);
+}
+
+.future-item.change {
+  background: linear-gradient(135deg, rgba(46,204,113,0.12), rgba(46,204,113,0.02));
+  border: 1px solid var(--green);
+}
+
+.future-item h5 {
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+  font-weight: 900;
+}
+
+.future-item.asis h5 { color: var(--red); }
+.future-item.change h5 { color: var(--green); }
+
+.future-item p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+/* Hit button */
+.hit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--purple), #6c3a85);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: inherit;
+  margin: 12px 0;
+  box-shadow: 0 4px 16px rgba(155,89,182,0.4);
+  transition: transform 0.1s;
+}
+
+.hit-btn:active { transform: scale(0.98); }
+.hit-btn.activated {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #1a1a1a;
+}
+
+/* Star rain */
+.star-rain {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+  display: none;
+}
+
+.star-rain.active { display: block; }
+
+.rain-star {
+  position: absolute;
+  top: -30px;
+  font-size: 24px;
+  color: var(--gold);
+  animation: fall var(--dur, 2s) linear forwards;
+}
+
+@keyframes fall {
+  to {
+    top: 110vh;
+    transform: rotate(360deg);
+  }
+}
+
+/* Share */
+.share-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+
+.share-btn {
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  backdrop-filter: blur(10px);
+}
+
+.share-btn:active { transform: scale(0.98); }
+.share-btn.copy { border-color: var(--gold); color: var(--gold); }
+.share-btn.x { background: #000; border-color: #fff; }
+
+/* CTA - friend / retry */
+.cta-card {
+  background: linear-gradient(135deg, #1a1a3a, #14142a);
+  border: 2px solid var(--purple);
+  border-radius: 16px;
+  padding: 22px 20px;
+  margin: 18px 0;
+  text-align: center;
+}
+
+.cta-card h3 {
+  color: var(--purple);
+  font-size: 1.05rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.cta-card p {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+
+.retry-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 8px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--gold);
+  color: #1a1a1a;
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Footer */
+footer {
+  margin-top: 32px;
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+footer .quote {
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+footer a { color: var(--purple); text-decoration: none; margin: 0 4px; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="star-rain" id="starRain"></div>
+
+<div class="container">
+
+  <header>
+    <span class="premium-badge">🔮 PREMIUM ¥500</span>
+    <h1>MBTI×ストレス反応<br>完全版診断</h1>
+    <p class="subtitle">30問・64パターン全対応・恋愛/仕事/お金/回復法</p>
+  </header>
+
+  <!-- Intro -->
+  <div class="screen active" id="intro">
+    <div class="intro-card">
+      <h2>🔮 完全版でわかること（無料版より深い）</h2>
+      <ul>
+        <li>💕 あなたの恋愛パターン（強み・失敗・嬉しいこと・ストレス時）</li>
+        <li>💼 仕事の強みと死角（向いてる環境・無意識の癖・アキレス腱）</li>
+        <li>💴 お金との付き合い方（特徴・失敗・向いてる管理・散財パターン）</li>
+        <li>🔋 ストレスからの最速回復法（24時間/1週間/逆効果な方法）</li>
+        <li>🔮 5年後の自分へのアドバイス（今のまま vs 1つだけ変えた場合）</li>
+      </ul>
+
+      <div class="compare-table">
+        <div class="compare-row header">
+          <div class="free">無料版</div>
+          <div></div>
+          <div class="premium">完全版</div>
+        </div>
+        <div class="compare-row">
+          <div class="val" style="color:var(--text-dim);">16問</div>
+          <div class="label">設問数</div>
+          <div class="val" style="color:var(--gold);font-weight:900;">30問</div>
+        </div>
+        <div class="compare-row">
+          <div class="val" style="color:var(--text-dim);">基礎</div>
+          <div class="label">深さ</div>
+          <div class="val" style="color:var(--gold);font-weight:900;">恋愛/仕事/お金/回復まで</div>
+        </div>
+        <div class="compare-row">
+          <div class="val" style="color:var(--text-dim);">3項目</div>
+          <div class="label">アドバイス</div>
+          <div class="val" style="color:var(--gold);font-weight:900;">7セクション全64パターン</div>
+        </div>
+      </div>
+
+      <p style="font-size:0.85rem;color:var(--text-dim);margin-top:14px;">
+        所要時間: 約5分・30問・完全版¥500相当の内容
+      </p>
+    </div>
+    <button class="start-btn" id="startBtn">✨ 完全版診断を始める</button>
+  </div>
+
+  <!-- Quiz -->
+  <div class="screen" id="quiz">
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-text">
+        <span id="qProgress">Q1 / 30</span>
+        <span id="qPercent">3%</span>
+      </div>
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="qFill" style="width:3%"></div>
+      </div>
+    </div>
+    <div class="question-card" id="qCard">
+      <div class="q-number" id="qNumber">QUESTION 1</div>
+      <div class="q-text" id="qText">…</div>
+      <div class="answer-list" id="qAnswers"></div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="screen" id="loading">
+    <div class="loading-wrap">
+      <div class="loading-stars" id="loadingStars"></div>
+      <div class="loading-text">完全版を分析中…</div>
+      <div class="loading-subtext">64パターンから あなただけの結果を構築中</div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="screen" id="result">
+    <div id="resultContent"></div>
+  </div>
+
+  <footer>
+    <div class="quote">
+      「自分を深く知ることは、自由に生きる第一歩」
+    </div>
+    <div>
+      ※ 本診断はMBTIを参考にした独自コンテンツです<br>
+      ※ エンタメ・自己理解目的のコンテンツです<br>
+      ※ 医療・心理的診断の代替にはなりません<br>
+      <a href="../mbti_stress_shindan/index.html">⬅ まず無料版を試す（16問）</a>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">コピーしました！</div>
+
+<script>
+'use strict';
+
+// ===== Background stars =====
+function createStars() {
+  const wrap = document.getElementById('stars');
+  for (let i = 0; i < 100; i++) {
+    const s = document.createElement('div');
+    s.className = 'star' + (Math.random() > 0.82 ? ' gold' : '');
+    const size = Math.random() * 2.5 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--dur', (2 + Math.random() * 5) + 's');
+    s.style.setProperty('--max-op', (0.4 + Math.random() * 0.6).toFixed(2));
+    s.style.animationDelay = (Math.random() * 5) + 's';
+    wrap.appendChild(s);
+  }
+}
+createStars();
+
+function createLoadingStars() {
+  const wrap = document.getElementById('loadingStars');
+  wrap.innerHTML = '';
+  for (let i = 0; i < 16; i++) {
+    const angle = (i / 16) * Math.PI * 2;
+    const sx = Math.cos(angle) * 120;
+    const sy = Math.sin(angle) * 120;
+    const s = document.createElement('div');
+    s.className = 'lstar';
+    s.style.left = '50%';
+    s.style.top = '50%';
+    s.style.setProperty('--sx', sx + 'px');
+    s.style.setProperty('--sy', sy + 'px');
+    s.style.animationDelay = (i * 0.08) + 's';
+    wrap.appendChild(s);
+  }
+}
+
+// ===== Questions (30) =====
+const QUESTIONS = [
+  // E vs I (Q1-5)
+  { axis: 'EI', side: 'E', text: '初対面の人と話すのは得意で楽しい' },
+  { axis: 'EI', side: 'I', text: '週末は人と過ごすより一人でいたい' },
+  { axis: 'EI', side: 'E', text: '多くの人がいる場所でエネルギーが増える' },
+  { axis: 'EI', side: 'E', text: '会話の中心にいることが多い' },
+  { axis: 'EI', side: 'I', text: '一人の時間がないと疲れてしまう' },
+  // S vs N (Q6-10)
+  { axis: 'SN', side: 'S', text: '細かいことに気づく・現実的な話の方が好き' },
+  { axis: 'SN', side: 'N', text: '「なんとなく」の直感で動くことが多い' },
+  { axis: 'SN', side: 'S', text: '新しいアイデアより実績のある方法を信頼する' },
+  { axis: 'SN', side: 'S', text: '将来の可能性よりも今の現実を重視する' },
+  { axis: 'SN', side: 'S', text: '抽象的な話より具体的な話の方が得意' },
+  // T vs F (Q11-15)
+  { axis: 'TF', side: 'T', text: '決断する時は感情より論理を優先する' },
+  { axis: 'TF', side: 'F', text: '誰かが悲しんでいると自分も悲しくなる' },
+  { axis: 'TF', side: 'T', text: 'フェアかどうかを重視する（人の気持ちより）' },
+  { axis: 'TF', side: 'T', text: '批判されても感情的にならず冷静に受け止められる' },
+  { axis: 'TF', side: 'T', text: '人の感情より問題の解決策を先に考える' },
+  // J vs P (Q16-20)
+  { axis: 'JP', side: 'J', text: '計画を立てて行動するのが好き' },
+  { axis: 'JP', side: 'P', text: '締め切りギリギリになることが多い' },
+  { axis: 'JP', side: 'J', text: '予定が変わるとストレスを感じる' },
+  { axis: 'JP', side: 'P', text: '物事を決める前にできるだけ多くの選択肢を検討する' },
+  { axis: 'JP', side: 'J', text: '整理整頓・ルーティンが心地よい' },
+  // Stress (Q21-30)
+  { axis: 'STRESS', side: 'fight',  text: 'ストレスを感じると反発心・闘争心が出る' },
+  { axis: 'STRESS', side: 'fight',  text: '問題に直面するとまず解決策を探して行動する' },
+  { axis: 'STRESS', side: 'flight', text: 'つらい時はその場から離れたくなる' },
+  { axis: 'STRESS', side: 'flight', text: '嫌なことがあると環境や人間関係を変えたくなる' },
+  { axis: 'STRESS', side: 'freeze', text: '突然の出来事で頭が真っ白になることがある' },
+  { axis: 'STRESS', side: 'freeze', text: 'ストレス時に感情が麻痺したように無感覚になる' },
+  { axis: 'STRESS', side: 'fawn',   text: '悩んでいる時はまず誰かに話したくなる' },
+  { axis: 'STRESS', side: 'fawn',   text: '人に気を遣いすぎて自分が疲れることがある' },
+  { axis: 'STRESS', side: 'fawn',   text: '人に頼ることで問題が解決することが多い' },
+  { axis: 'STRESS', side: 'flight', text: 'ストレスを感じると完全に一人になりたくなる' },
+];
+
+const ANSWERS = [
+  { label: 'めちゃ当てはまる', value: 3 },
+  { label: 'まあまあ当てはまる', value: 2 },
+  { label: 'あまり当てはまらない', value: 1 },
+  { label: '全く当てはまらない', value: 0 },
+];
+
+// ===== Type & Stress data =====
+const TYPES = {
+  INTJ: { name: '建築家',           emoji: '🏛️' },
+  INTP: { name: '論理学者',         emoji: '🔬' },
+  ENTJ: { name: '指揮官',           emoji: '👑' },
+  ENTP: { name: '討論者',           emoji: '⚡' },
+  INFJ: { name: '提唱者',           emoji: '🌿' },
+  INFP: { name: '仲介者',           emoji: '🌸' },
+  ENFJ: { name: '主人公',           emoji: '🌟' },
+  ENFP: { name: '広報運動家',       emoji: '🎉' },
+  ISTJ: { name: '管理者',           emoji: '📋' },
+  ISFJ: { name: '擁護者',           emoji: '🛡️' },
+  ESTJ: { name: '幹部',             emoji: '⚖️' },
+  ESFJ: { name: '領事',             emoji: '🤗' },
+  ISTP: { name: '巨匠',             emoji: '🔧' },
+  ISFP: { name: '冒険家',           emoji: '🎨' },
+  ESTP: { name: '起業家',           emoji: '🚀' },
+  ESFP: { name: 'エンターテイナー', emoji: '🎭' },
+};
+
+const STRESS_MODES = {
+  fight:  { name: 'Fight',  subname: '反撃型', emoji: '🔥', color: '#ff4444' },
+  flight: { name: 'Flight', subname: '回避型', emoji: '🌊', color: '#00bcd4' },
+  freeze: { name: 'Freeze', subname: '凍結型', emoji: '🧊', color: '#e8eaf6' },
+  fawn:   { name: 'Fawn',   subname: '融和型', emoji: '🤝', color: '#f5c842' },
+};
+
+// MBTI base content (16 types)
+const MBTI_DATA = {
+  INTJ: {
+    core: ['未来を設計する戦略家。誰よりも遠くを見て、誰よりも一人で考え抜くあなた。', 'その深い思考は他の人には真似できない、本物の独自性です。'],
+    love: {
+      strengths: ['長期的な視点でパートナーとの未来を真剣に設計できる', 'パートナーの言葉の裏にある本質を見抜く力がある', '感情に流されず、関係を冷静にメンテナンスできる'],
+      failures: ['「論理的に正しい」を言いすぎてパートナーを傷つける', '感情表現が不器用で、愛情を伝えるのが下手', '自分の世界に閉じこもって、相手を置き去りにする'],
+      happy: ['知的な議論ができる時間', '自分の世界を尊重してくれる距離感', '言葉以外で愛情を示してくれる行動'],
+    },
+    work: {
+      suited: '一人で深く考えられる環境・長期プロジェクト・戦略立案・研究職',
+      unconscious: 'チームの感情より効率を優先して冷たく見られることがある',
+      growth: '成果で評価される環境。プロセスより結果を見てくれる上司がいる職場',
+    },
+    money: {
+      char: ['長期的な視野で投資・貯蓄できる', '感情で衝動買いはしにくい', '価値あるものに集中投資する傾向'],
+      fail: ['「合理的」と判断したものに大金を投じて失敗する', '人付き合いを軽視して、後で必要な人脈に投資すべきだったと気づく'],
+      style: ['インデックス投資など長期保有型', '家計簿を緻密につける', '節約より「投資効率」を考える'],
+    },
+    futureAsis: '一人で完璧を目指し続けて、誰にも頼れない壁にぶつかる。能力は高いのに、孤独に消耗していく',
+    futureChange: '週1回でも、信頼できる人に「今こう考えてる」と話す習慣だけでいい。それだけで5年後の人間関係が全部変わる',
+  },
+  INTP: {
+    core: ['真理を追究する知の探求者。論理の美しさを誰よりも理解できる希少な存在。', 'あなたの分析力は、世界を一段深く理解する鍵です。'],
+    love: {
+      strengths: ['パートナーとの議論を心から楽しめる', '相手の論理矛盾を優しく指摘できる', '独占欲が薄く、相手の自由を尊重する'],
+      failures: ['感情の話になると逃げて分析モードに入る', '記念日や約束をうっかり忘れる', '「論理的にどうでもいい」と本気で思って傷つける'],
+      happy: ['知的好奇心を一緒に追える時間', '一人の時間を大事にしてくれる相手', '理屈を共有してくれる会話'],
+    },
+    work: {
+      suited: '一人で考え抜ける環境・研究開発・分析・プログラマー・専門職',
+      unconscious: '完璧を求めすぎて納期に間に合わない',
+      growth: '締め切りより質を重視する環境。自由な発想を許容してくれる職場',
+    },
+    money: {
+      char: ['お金より知的興味で動く', '物欲が薄い傾向', '本やデジタルコンテンツに金は出せる'],
+      fail: ['資産管理に興味がなく放置しがち', '価値観の合わない買い物に巻き込まれて後悔'],
+      style: ['全自動化・ほっとくスタイル', 'インデックス投資・少額分散', '家計簿は続かない（仕組み化が大事）'],
+    },
+    futureAsis: '興味のある分野を究めても、それが収入に結びつかず、能力を発揮できないまま消耗する',
+    futureChange: 'アウトプットを月1回でいいから外に出す習慣だけで、能力が「価値」に変わる',
+  },
+  ENTJ: {
+    core: ['生まれながらのリーダー。目標を見据え、人を率いて未来を変える力がある。', 'あなたの決断力は、停滞した状況を動かすエンジンです。'],
+    love: {
+      strengths: ['パートナーの可能性を引き出し、人生を一緒に設計できる', '言葉と行動が一致している誠実さ', 'パートナーの問題解決を全力でサポートする'],
+      failures: ['アドバイスしすぎてパートナーが息苦しくなる', '効率を求めて感情を後回しにする', '勝ち負けで判断して関係を壊す'],
+      happy: ['ビジョンを共有してくれるパートナー', '自分の決断を信頼してくれる関係', '対等に意見を言ってくれる相手'],
+    },
+    work: {
+      suited: 'リーダー職・経営・コンサル・企画。組織を動かす立場',
+      unconscious: '部下の感情を見落として、強引と見られる',
+      growth: '権限を持って動ける環境。結果で評価される文化',
+    },
+    money: {
+      char: ['お金を「使うべき場所」に大胆に投資できる', '効率と回収を常に考える', '見栄や贅沢には冷静'],
+      fail: ['自分の判断を過信して大きな損失を出す', 'ハイリスク投資にのめり込む'],
+      style: ['積極的な投資（株・事業）', '副業や複数収入源', 'リスク許容度の高い分散投資'],
+    },
+    futureAsis: '成果は出すが、ついてきてくれる人が減っていく。気づいた時には「孤独な成功者」になっている',
+    futureChange: '部下や仲間に「ありがとう」を1日1回意識的に言うだけで、フォロワーが増える',
+  },
+  ENTP: {
+    core: ['常識を打ち破るアイデアマン。退屈を最大の敵とし、議論で世界を活性化させる。', 'あなたの発想力は、停滞した場を一瞬で変える魔法です。'],
+    love: {
+      strengths: ['パートナーを退屈させない', '議論を恋愛のスパイスにできる', '相手の可能性を信じて挑戦を後押し'],
+      failures: ['ふざけて相手を本気で傷つける', '飽きっぽくて関係が長続きしないことがある', '挑発的な発言で喧嘩を売ってしまう'],
+      happy: ['知的な対話を楽しめる相手', '冗談を真に受けない柔軟さ', '新しい体験を一緒に楽しめる関係'],
+    },
+    work: {
+      suited: '起業・企画・コンサル・マーケティング。アイデア勝負の領域',
+      unconscious: '飽きると突然辞める・話を引き受けて最後までやらない',
+      growth: '変化が多くて飽きない環境。自分の裁量で動ける職場',
+    },
+    money: {
+      char: ['新しいビジネスや投資にすぐ手を出す', '稼ぐ力はあるが管理が雑', '面白い案件にお金を使う'],
+      fail: ['始めるが続かず、複数の投資が中途半端', '怪しい話に乗りがち'],
+      style: ['複数の収入源を持つ', '自動化・仕組み化が必須', '管理はパートナーや会計士に任せる'],
+    },
+    futureAsis: '面白いアイデアを次々生み出すが、どれも形にならず「言うだけの人」と思われていく',
+    futureChange: '1つのプロジェクトを「最後までやり切る」を年1回でいいから経験する。それで全てが変わる',
+  },
+  INFJ: {
+    core: ['世界の痛みを感じる理想主義者。深い洞察と共感で、誰かの人生を変えられる人。', 'その繊細さは、誰にも見えないものを見る贈り物です。'],
+    love: {
+      strengths: ['パートナーの感情を深く理解できる', '言葉にされない不安を察知できる', '誠実さと一途さで信頼を築く'],
+      failures: ['相手の感情を読みすぎて疲れる', '完璧な関係を求めて自分を追い込む', '本当の自分を見せられず仮面をかぶる'],
+      happy: ['深い対話の時間', '理解してくれる安心感', '一緒に静かに過ごせる関係'],
+    },
+    work: {
+      suited: 'カウンセラー・ライター・教育・人を支える専門職',
+      unconscious: '人の感情を背負い込みすぎて燃え尽きる',
+      growth: '意味のある仕事ができる環境。深く関われる少人数チーム',
+    },
+    money: {
+      char: ['お金より意義に動く', '人を助けるためにお金を使う', '自分のためには質素'],
+      fail: ['援助しすぎてお金が貯まらない', '自己投資（学び）に偏りすぎる'],
+      style: ['少額の自動積立', '社会的責任投資（ESG）に興味', '長期視点の安全運用'],
+    },
+    futureAsis: '誰かを助け続けて、自分が燃え尽きる。理想と現実のギャップで疲弊し、人を信じられなくなる',
+    futureChange: '自分のための時間を週1回「予約」する。誰にも会わない・何もしない時間を守るだけで、5年後の自分が違う',
+  },
+  INFP: {
+    core: ['内なる価値観を守る詩人。誰も気づかない美しさを見つける繊細な魂を持っている。', 'あなたの誠実さは、この世界に必要な希少な資源です。'],
+    love: {
+      strengths: ['深い愛情と誠実さでパートナーを大切にする', '相手の本質を見ようとする', '理想の関係を信じて努力できる'],
+      failures: ['理想と現実のギャップに苦しむ', '本音を言えず爆発する', '自己犠牲しすぎて関係が歪む'],
+      happy: ['価値観を共有できる時間', '繊細さを否定されない関係', '一緒に夢を語れる相手'],
+    },
+    work: {
+      suited: 'クリエイティブ・ライター・カウンセラー・社会貢献',
+      unconscious: '自分の意見が言えず、要求を飲み込んでしまう',
+      growth: '価値観に合った仕事。創造性を尊重する文化',
+    },
+    money: {
+      char: ['必要最低限で満足', '価値観に合うものに使う', '物より体験'],
+      fail: ['「我慢」が続いて反動で散財', '人助けでお金が消える'],
+      style: ['シンプルライフ', 'ミニマリスト系の管理', '自動化で意志力に頼らない'],
+    },
+    futureAsis: '本音を飲み込み続けて、ある日「自分が消えてしまった」と感じる。何が好きかわからなくなる',
+    futureChange: '小さくていいから「私はこれが好き」を1日1回言葉にする。それだけで自分が戻ってくる',
+  },
+  ENFJ: {
+    core: ['人の可能性を引き出す主人公。あなたがいるだけで、周りの人が前を向ける。', 'その共感力は、世界を温かくする魔法です。'],
+    love: {
+      strengths: ['パートナーのために惜しまず動ける', 'ケアと愛情表現が豊か', '関係を育てる才能がある'],
+      failures: ['尽くしすぎて自分が空っぽになる', '相手を変えようとしてしまう', '感謝されないと深く傷つく'],
+      happy: ['感謝を言葉で伝えてくれる相手', '一緒に成長できる関係', '深い感情の共有'],
+    },
+    work: {
+      suited: '教育・カウンセラー・リーダー職・人事',
+      unconscious: '頼まれていないことまで引き受けて疲弊する',
+      growth: '人を育てられる環境。感謝が見える文化',
+    },
+    money: {
+      char: ['人のためにお金を使うのが幸せ', 'プレゼント・寄付に積極的', '自分のためには使わない'],
+      fail: ['尽くしすぎてお金が残らない', '断れずに貸して返ってこない'],
+      style: ['「自分への先取り貯金」を仕組み化', '人助け予算を別枠で確保', '感情で動かない口座を分ける'],
+    },
+    futureAsis: '人のために尽くし続けて、自分の人生を生きていない。気づいた時には50代になっている',
+    futureChange: '月1回「自分のためだけの日」を作る。誰の予定も入れない日。それだけで自分が戻ってくる',
+  },
+  ENFP: {
+    core: ['可能性を信じる情熱家。ひらめきと人懐っこさで、誰の心にも灯をともせる人。', 'その輝きは、誰にも消せないあなただけのギフトです。'],
+    love: {
+      strengths: ['相手の可能性を誰より信じる', 'ロマンチックな演出が得意', '飽きさせない情熱'],
+      failures: ['熱が冷めるのも早い', '感情が溢れると突然消える', '相手を理想化して幻滅する'],
+      happy: ['一緒に夢を語る時間', 'サプライズや非日常', '感情を素直に共有できる関係'],
+    },
+    work: {
+      suited: 'クリエイティブ・営業・企画・人と関わる仕事',
+      unconscious: '飽きると集中力が切れる・ルーティンが苦手',
+      growth: '変化と多様性のある環境。情熱を認められる文化',
+    },
+    money: {
+      char: ['ワクワクするものに即課金', '体験や旅行に惜しまない', '貯金が苦手'],
+      fail: ['衝動買いで月末カツカツ', '感情で投資判断'],
+      style: ['先取り貯金（強制）', '体験予算を別枠で確保', '自動化必須'],
+    },
+    futureAsis: '可能性に飛びついては手放すを繰り返し、何も積み上がらない。「あれもこれもやった」けど何も極めていない自分に気づく',
+    futureChange: '「1つだけ」3年やる。何でもいい。それだけで人生が変わる',
+  },
+  ISTJ: {
+    core: ['誠実な約束の守護者。あなたの責任感が、社会の信頼の基盤を作っている。', 'その堅実さは、混乱の中で誰かの安心になる柱です。'],
+    love: {
+      strengths: ['約束を必ず守る安心感', '長期的な関係を大切にする', '言葉より行動で愛を示す'],
+      failures: ['感情表現が不器用で冷たく見られる', '変化を嫌って関係が硬直する', '言葉での愛情表現が少ない'],
+      happy: ['一緒に過ごす穏やかな時間', '安定した日常', '感謝を行動で返してくれる相手'],
+    },
+    work: {
+      suited: '事務・経理・公務員・管理職。安定した組織',
+      unconscious: 'マニュアル外の事態にフリーズする',
+      growth: 'ルールが明確な環境。誠実さが評価される文化',
+    },
+    money: {
+      char: ['コツコツ貯金できる', '無駄遣いをしない', '計画的な支出'],
+      fail: ['節約しすぎて人生を楽しめない', '投資に踏み出せず機会損失'],
+      style: ['長期積立NISA', '家計簿を継続できる', '保守的な分散投資'],
+    },
+    futureAsis: '責任を一人で抱え込んで、ストレスで体を壊す。誠実な分、誰にも頼れず孤立していく',
+    futureChange: '月1回「人に頼る練習」をする。完璧じゃなくていいと自分に許可するだけで全部楽になる',
+  },
+  ISFJ: {
+    core: ['静かに支える縁の下の力持ち。あなたの優しさが、見えないところで誰かを救っている。', 'その献身は、世界を回す見えない歯車です。'],
+    love: {
+      strengths: ['細やかな気配りでパートナーを支える', '記念日や好みをよく覚えている', '長期的な信頼関係を築ける'],
+      failures: ['自分のニーズを後回しにしすぎる', '本音を言えず溜め込む', '「察してほしい」が伝わらない'],
+      happy: ['気遣いに気づいてくれる相手', '一緒の習慣を大切にしてくれる関係', 'ありがとうと言葉にしてくれる人'],
+    },
+    work: {
+      suited: '看護・介護・人事・サポート系・教育',
+      unconscious: '頼まれごとを断れず仕事を抱え込む',
+      growth: '人を支える役割が評価される環境。感謝の文化',
+    },
+    money: {
+      char: ['堅実な貯金', '家族のためのお金は惜しまない', '自分には質素'],
+      fail: ['家族や友人に貸して返ってこない', '老後への過剰な不安で使えない'],
+      style: ['積立NISA・iDeCo', '保守的な運用', '保険を厚めに'],
+    },
+    futureAsis: '人のために尽くし続けて、自分の人生がどこにもない。50代で「私は何をやりたかったんだっけ」と立ち止まる',
+    futureChange: '小さくていい、「自分のための趣味」を1つ持つ。誰のためでもない時間を確保する',
+  },
+  ESTJ: {
+    core: ['組織を動かす実行者。規律と効率で、混沌を秩序に変える力を持つ。', 'その実行力は、誰にも真似できない貴重な資質です。'],
+    love: {
+      strengths: ['約束を絶対に守る誠実さ', '関係を計画的に育てられる', '責任感とリーダーシップ'],
+      failures: ['指示・命令口調になりがち', 'パートナーの感情より効率優先', '柔軟性に欠ける'],
+      happy: ['一緒に目標を立てられる関係', '尊重と感謝を示してくれる相手', '安定した日常'],
+    },
+    work: {
+      suited: '管理職・経営・公務員・組織のリーダー',
+      unconscious: '部下に厳しすぎて萎縮させる',
+      growth: '権限と責任が明確な環境。実績が評価される文化',
+    },
+    money: {
+      char: ['計画的・効率的な資産管理', '無駄遣いをしない', '投資にも積極的'],
+      fail: ['自分の判断を過信しすぎる', 'リスク管理を軽視'],
+      style: ['投資ポートフォリオを自分で組む', '不動産投資', '事業投資'],
+    },
+    futureAsis: '効率と成果を追い求めて、家族や部下が離れていく。気づいた時には「業績はあるけど孤独」になっている',
+    futureChange: '部下や家族に「君はどう思う？」と聞く習慣を作る。それだけで信頼が戻ってくる',
+  },
+  ESFJ: {
+    core: ['人と人をつなぐ調和の達人。あなたの存在が、コミュニティを温かくしている。', 'その社交性は、孤立した人を救う光です。'],
+    love: {
+      strengths: ['記念日・誕生日を盛大に祝える', '家族・友人との関係も大切にする', '感情表現が豊か'],
+      failures: ['承認欲求が強く、SNSでアピールしすぎる', '「みんなが正しい」に流される', '自分の意見を持てない時がある'],
+      happy: ['一緒にイベントを楽しむ時間', '感謝と愛情を言葉で示してくれる相手', 'コミュニティを大切にしてくれる人'],
+    },
+    work: {
+      suited: '接客・営業・人事・サービス業・チームワーク重視の職場',
+      unconscious: '評価を気にしすぎて自分を見失う',
+      growth: '人と関わる仕事。チームの絆を感じられる環境',
+    },
+    money: {
+      char: ['見栄や付き合いで使いがち', 'プレゼントや交際費が多い', '自分のためにも惜しまない'],
+      fail: ['SNSの影響でブランド品に走る', '断れない誘いで散財'],
+      style: ['先取り貯金で強制', '付き合い予算を別枠で', '見栄消費を可視化'],
+    },
+    futureAsis: '人の目を気にして生きて、本当の自分がわからなくなる。「あの人にどう思われるか」が判断基準になる',
+    futureChange: '週1回「誰にも見せない時間」を作る。SNSを開かない、誰にも報告しない時間',
+  },
+  ISTP: {
+    core: ['手を動かして真実を見る職人。言葉より行動で、確かな価値を生み出せる人。', 'その実用性は、混沌に秩序を生む確かな力です。'],
+    love: {
+      strengths: ['困った時に確実に助けてくれる', 'パートナーの自由を尊重する', '言葉より行動で愛を示す'],
+      failures: ['感情表現が極端に少ない', '長期コミットを避けがち', '愛情を言葉にできない'],
+      happy: ['静かに一緒にいられる時間', '個人の自由を尊重してくれる関係', '行動の愛情を理解してくれる相手'],
+    },
+    work: {
+      suited: '技術職・職人・エンジニア・修理・整備',
+      unconscious: 'チームワークが苦手・単独行動しがち',
+      growth: '一人で集中できる環境・スキルが評価される文化',
+    },
+    money: {
+      char: ['必要なものにだけ使う', '工具や趣味の道具に投資', '貯蓄は得意ではない'],
+      fail: ['長期視点が苦手で老後資金不足', '突発的な大きな買い物'],
+      style: ['自動積立で意志力に頼らない', '実物資産（道具・車）への投資', '専門家に運用を任せる'],
+    },
+    futureAsis: 'スキルはあるが、孤立して機会が回ってこない。「実力はあるのに評価されない」状態に陥る',
+    futureChange: '月1回でいいから自分のスキルを「誰かに見せる」。SNS・ブログ・コミュニティ。それで人生が変わる',
+  },
+  ISFP: {
+    core: ['自分の世界を生きるアーティスト。誰の真似でもない、本物の感性を持っている。', 'その個性は、複製不可能なあなただけの作品です。'],
+    love: {
+      strengths: ['パートナーを束縛せず尊重する', '感性で繊細にケアできる', '一緒に美しいものを見つけられる'],
+      failures: ['本音を言わずに溜め込む', '衝突を避けて関係が表面的になる', '「察してほしい」が多い'],
+      happy: ['一緒に静かな時間を過ごせる相手', '感性を否定しない人', '自由を尊重してくれる関係'],
+    },
+    work: {
+      suited: 'アーティスト・デザイナー・自然と関わる仕事・自由業',
+      unconscious: '自己主張ができず損な役回りを引き受ける',
+      growth: '自由度の高い環境。プロセスを評価する文化',
+    },
+    money: {
+      char: ['美しいものに使う', '体験・旅行を重視', '計画的な貯金が苦手'],
+      fail: ['「今」を生きすぎて将来の不安が積もる', '感性で衝動買い'],
+      style: ['自動積立必須', '体験予算を別枠で確保', 'シンプルライフ'],
+    },
+    futureAsis: '本音を飲み込み続けて、自分が何を感じているかわからなくなる。「いい人」のまま消耗する',
+    futureChange: '「私はこう感じる」「これは嫌だ」を1日1回練習する。最初は小さくていい',
+  },
+  ESTP: {
+    core: ['今この瞬間を生きる行動派。考える前に動けるのは、あなたの最大の強み。', 'その瞬発力は、計算する人には絶対勝てない武器です。'],
+    love: {
+      strengths: ['アクティブで楽しい関係を作れる', '困った時にすぐ動いてくれる', '感情をストレートに表現'],
+      failures: ['長期計画が苦手で関係が場当たり的', '飽きると目移りしやすい', '深い話を避けて表面的になる'],
+      happy: ['一緒に冒険できる相手', '今を楽しめる関係', '行動で愛を示してくれる人'],
+    },
+    work: {
+      suited: '営業・スポーツ・救急医療・現場仕事・起業',
+      unconscious: '計画性に欠けて長期プロジェクトで失速',
+      growth: '即時フィードバックがある環境。動きの多い職場',
+    },
+    money: {
+      char: ['稼ぐのが得意・使うのも得意', '即金性のあるものに惹かれる', '貯金は苦手'],
+      fail: ['ハイリスク投機で大損', 'リボ払い・分割払いの罠'],
+      style: ['先取り貯金で強制', '投資は短期トレードより長期インデックス', 'クレジット枠を制限する'],
+    },
+    futureAsis: '瞬発力で稼げても、貯まらず、40代で「俺、何も残ってない」と気づく',
+    futureChange: '月1回、未来の自分のために何か1つ「貯める」「準備する」習慣を作る',
+  },
+  ESFP: {
+    core: ['人生をお祭りにする太陽。あなたがいる場所が、いつの間にか誰かの居場所になる。', 'その明るさは、世界を救う処方箋です。'],
+    love: {
+      strengths: ['一緒にいて飽きさせない', '感情表現が豊か', '相手を笑顔にする才能'],
+      failures: ['深刻な話を避けがち', '見栄や承認欲求で動く', '感情の波が大きい'],
+      happy: ['一緒に楽しいことをする時間', '感情を素直に表現できる関係', 'サプライズや特別な日'],
+    },
+    work: {
+      suited: '接客・エンタメ・営業・サービス業・人気商売',
+      unconscious: '注目されないと気力が落ちる',
+      growth: '人と関わる仕事。即時の反応がある環境',
+    },
+    money: {
+      char: ['見栄消費・気分消費が多い', '人を喜ばせるためにお金を使う', '貯金が苦手'],
+      fail: ['ブランド品・派手な消費', '人にプレゼントしすぎ'],
+      style: ['先取り貯金（強制）', 'クレカ枠を絞る', '見栄消費を可視化'],
+    },
+    futureAsis: '楽しいことに使い続けて、40代で「貯金ゼロ」「やってきたことが何も残ってない」状態に',
+    futureChange: '毎月1万円でいい、自動積立を始める。それだけで未来が変わる',
+  },
+};
+
+// Stress modifier data
+const STRESS_DATA = {
+  fight: {
+    coreTwist: 'でもストレスを感じると、急に攻撃モードに切り替わり、自分でもコントロールできない時がある。',
+    loveNote: 'Fightタイプのあなたはストレス時にパートナーに当たってしまう傾向がある。怒りの矛先が一番近い人になる仕組み。攻撃したいわけじゃない、自分を守るためのモードだと言葉で伝えるだけで関係が守られる。',
+    workAchilles: '追い込まれると同僚や部下を強く叱責してしまう。本人は「正論」だが、相手は萎縮する。深呼吸→24時間ルールが効く。',
+    moneyPattern: 'ストレス時に「これがあれば解決する」と思える高額商品を衝動買いする。物で問題を制圧しようとする傾向。',
+    recovery24h: '怒りのエネルギーを身体運動に変換する。30分の激しい運動・筋トレ・走る。感情を出力する場所を確保。',
+    recoveryWeek: 'ボクシング・格闘技・スポーツなど「正当に発散できる場」を生活に組み込む。怒りを「悪」と思わず、エネルギーとして扱う。',
+    recoveryAvoid: '怒りを我慢して理性で抑え込むこと。一見正しいが、内側で爆発して不眠・暴飲暴食に変わる。出すこと自体は健全。',
+    futureAsis: '怒りで人を遠ざけ続けて、能力はあっても孤立する。「正しい」けど誰もついてこない人生になる。',
+    futureChange: '怒りを感じたら「24時間ルール」（24時間は何も投稿・送信しない）を徹底するだけ。それで全ての関係が守られる。',
+  },
+  flight: {
+    coreTwist: 'でもストレスを感じると、ひっそりと姿を消したくなる。誰にも何も言わずに距離を置いてしまう。',
+    loveNote: 'Flightタイプのあなたは突然消えるため、パートナーが混乱する。「今ちょっと充電時間が必要」の一言だけで関係が守られる。逃げる前に予告するだけで全部違う。',
+    workAchilles: '追い込まれると突然休む・連絡が途絶える。本人は「リセット」だが、職場の信頼は崩れる。「3日休みます」とだけ伝えれば許される。',
+    moneyPattern: 'ストレス時に環境を変えたくて、引越し・転職・大きな買い物に走る。リセット消費。長期的にはお金が消える。',
+    recovery24h: '一人で自然の中を15分歩く。スマホは置いていく。誰にも会わない・連絡しない時間を意図的に確保。',
+    recoveryWeek: '週末は予定を入れない「空白の日」を1日確保する。罪悪感を捨てて、休むことを「予定」として守る。',
+    recoveryAvoid: '逃げる自分を責めて無理に人と会うこと。Flightタイプにとって距離を取るのは回復行動。批判すると悪化する。',
+    futureAsis: '消える癖を続けると、大事な関係が少しずつ壊れていく。「またあの人消えた」と思われ、信頼を失っていく。',
+    futureChange: '消える前に「ちょっと充電する」だけ伝える習慣だけで、人生の人間関係が全部変わる。',
+  },
+  freeze: {
+    coreTwist: 'でもストレスを感じると、頭が真っ白で何もできなくなる。動かないのは怠慢ではなく、脳のセーフモード。',
+    loveNote: 'Freezeタイプのあなたは大事な場面で言葉が出ない。喧嘩中に黙ってしまうのは「考えてない」のではなく「考えすぎて止まっている」。後で文章で伝えるのもアリ。',
+    workAchilles: '大事な局面で判断が止まる。完璧な答えを待ちすぎて機会を逃す。「とりあえず動く」を許可することが鍵。',
+    moneyPattern: 'ストレス時に判断停止して、必要な決断（保険見直し・投資・契約更新）を先延ばしする。「動かない損失」が積もる。',
+    recovery24h: '何もしない時間を15分意図的に作る。スマホを置いて窓の外を見る。思考を強制的にオフにする。',
+    recoveryWeek: '体を動かす（散歩・ヨガ・ストレッチ）。Freezeは「考えて回復」より「体で回復」が効く。',
+    recoveryAvoid: '考えて考えて原因を特定しようとすること。Freezeが思考に入りすぎると回復が遅れる。むしろ何も考えない。',
+    futureAsis: '判断を止め続けて、人生の重要な決断が全部後手に回る。気づいたら「選択肢がない人生」になっている。',
+    futureChange: 'フリーズした時は「5分タイマー → 小さな1歩」だけ。完璧な行動より、まず動くこと。それで止まらなくなる。',
+  },
+  fawn: {
+    coreTwist: 'でもストレスを感じると、自分を犠牲にしても場を収めようとする。優しさじゃなく、生存戦略としての融和。',
+    loveNote: 'Fawnタイプのあなたはパートナーに合わせすぎて、自分が消える。「私はこうしたい」を言うだけで関係が健全になる。あなたが本音を言うことが、相手にとっても優しさになる。',
+    workAchilles: '頼まれごとを断れず、自分のタスクが終わらない。「今手一杯です」を言う練習が必要。',
+    moneyPattern: 'ストレス時に人間関係を修復するためにお金を使う。飲み会・プレゼント・おごりが急増する。',
+    recovery24h: '一人で自分のためだけの時間を作る。お風呂・好きな飲み物・誰にも会わない15分。',
+    recoveryWeek: '「私はどうしたい？」を1日1回自問する。最初は答えが出なくても、続けることで本当の自分が戻ってくる。',
+    recoveryAvoid: '人に頼って気を遣わせすぎること。Fawnは「人と話せば解決」ではなく「一人で自分を取り戻す」が回復ルート。',
+    futureAsis: '人に合わせ続けて、40代で「私の人生って何だったんだろう」と気づく。誰のためでもなく、自分のために何もしていない自分に絶望する。',
+    futureChange: '小さな「NO」を1日1回練習する。「今日は無理」「やりたくない」を言うだけ。それで自分が戻ってくる。',
+  },
+};
+
+// ===== Quiz state =====
+let currentQ = 0;
+const scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0,
+                 fight: 0, flight: 0, freeze: 0, fawn: 0 };
+
+const $ = id => document.getElementById(id);
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('startBtn').addEventListener('click', () => {
+  currentQ = 0;
+  Object.keys(scores).forEach(k => scores[k] = 0);
+  showScreen('quiz');
+  renderQuestion();
+});
+
+function renderQuestion() {
+  if (currentQ >= QUESTIONS.length) {
+    finishQuiz();
+    return;
+  }
+  const q = QUESTIONS[currentQ];
+  const num = currentQ + 1;
+  const pct = Math.round((num / QUESTIONS.length) * 100);
+
+  $('qProgress').textContent = `Q${num} / ${QUESTIONS.length}`;
+  $('qPercent').textContent = pct + '%';
+  $('qFill').style.width = pct + '%';
+  $('qNumber').textContent = `QUESTION ${num}`;
+  $('qText').textContent = q.text;
+
+  const list = $('qAnswers');
+  list.innerHTML = '';
+  ANSWERS.forEach(a => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.textContent = a.label;
+    btn.addEventListener('click', e => {
+      spawnParticles(e.currentTarget);
+      scores[q.side] += a.value;
+      currentQ++;
+      const card = $('qCard');
+      card.style.animation = 'none';
+      requestAnimationFrame(() => {
+        card.style.animation = '';
+        renderQuestion();
+      });
+    });
+    list.appendChild(btn);
+  });
+}
+
+function spawnParticles(el) {
+  const rect = el.getBoundingClientRect();
+  for (let i = 0; i < 10; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = (rect.left + rect.width / 2 - 2) + 'px';
+    p.style.top = (rect.top + rect.height / 2 - 2) + 'px';
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 50;
+    p.style.setProperty('--dx', (Math.cos(ang) * dist) + 'px');
+    p.style.setProperty('--dy', (Math.sin(ang) * dist) + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+function finishQuiz() {
+  showScreen('loading');
+  createLoadingStars();
+  setTimeout(showResult, 4500);
+}
+
+function getMBTIType() {
+  return (scores.E >= scores.I ? 'E' : 'I') +
+         (scores.S >= scores.N ? 'S' : 'N') +
+         (scores.T >= scores.F ? 'T' : 'F') +
+         (scores.J >= scores.P ? 'J' : 'P');
+}
+
+function getStressMode() {
+  let max = 'flight', maxV = -1;
+  ['fight','flight','freeze','fawn'].forEach(k => {
+    // Normalize by question count: fight=2, flight=3, freeze=2, fawn=3
+    const qCount = (k === 'flight' || k === 'fawn') ? 3 : 2;
+    const normalized = scores[k] / qCount;
+    if (normalized > maxV) { maxV = normalized; max = k; }
+  });
+  return max;
+}
+
+function showResult() {
+  const code = getMBTIType();
+  const type = TYPES[code];
+  const stressKey = getStressMode();
+  const stress = STRESS_MODES[stressKey];
+  const data = MBTI_DATA[code];
+  const sd = STRESS_DATA[stressKey];
+
+  // Render result HTML
+  const html = `
+    <div class="result-hero" style="--stress-color:${stress.color};">
+      <div class="premium-label">🔮 PREMIUM 完全版</div>
+      <div class="label">あなたの完全版診断結果</div>
+      <div class="type-emoji">${type.emoji}</div>
+      <div class="type-code">${code}</div>
+      <div class="type-name">${type.name}</div>
+      <div class="stress-badge" style="--stress-color:${stress.color};border-color:${stress.color};color:${stress.color};">
+        ${stress.emoji} ${stress.name}（${stress.subname}）
+      </div>
+    </div>
+
+    <div class="core-message">
+      <p>${data.core[0]}</p>
+      <p>${data.core[1]}</p>
+      <p>${sd.coreTwist}</p>
+      <p class="emphasis">この落差を自分でも持て余してきたはず。でも、それはあなたの弱さではなく、感受性の豊かさの裏面です。</p>
+    </div>
+
+    <div class="sec-card" style="animation-delay:0.1s;">
+      <span class="sec-icon">💕</span>
+      <h3>恋愛パターン分析</h3>
+      <div class="sec-sub">${code} × ${stress.name} の恋愛での本当のあなた</div>
+
+      <div class="sub-section">
+        <h4 class="heart">💖 恋愛での強み</h4>
+        <ul>${data.love.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="warn">⚠️ 失敗しやすいパターン</h4>
+        <ul>${data.love.failures.map(s => `<li>${s}</li>`).join('')}</ul>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="heart">🌸 されると嬉しいこと</h4>
+        <ul>${data.love.happy.map(s => `<li>${s}</li>`).join('')}</ul>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="stress" style="--stress-color:${stress.color};">${stress.emoji} ストレス時の恋愛行動（${stress.name}タイプ）</h4>
+        <div class="scenario-box">
+          <div class="scenario-title">⚠️ 注意すべきパターン</div>
+          ${sd.loveNote}
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" style="animation-delay:0.2s;">
+      <span class="sec-icon">💼</span>
+      <h3>仕事の強みと死角</h3>
+      <div class="sec-sub">${code} × ${stress.name} の仕事での本当のあなた</div>
+
+      <div class="sub-section">
+        <h4>✅ 向いている仕事スタイル</h4>
+        <p>${data.work.suited}</p>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="warn">👀 無意識にやってしまうこと</h4>
+        <p>${data.work.unconscious}</p>
+      </div>
+
+      <div class="sub-section">
+        <h4>🌱 才能が開花する環境</h4>
+        <p>${data.work.growth}</p>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="stress" style="--stress-color:${stress.color};">${stress.emoji} ストレス時のアキレス腱（${stress.name}タイプ）</h4>
+        <div class="scenario-box">
+          <div class="scenario-title">⚠️ 追い込まれた時に出るパターン</div>
+          ${sd.workAchilles}
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" style="animation-delay:0.3s;">
+      <span class="sec-icon">💴</span>
+      <h3>お金との付き合い方</h3>
+      <div class="sec-sub">${code} × ${stress.name} のお金との関係</div>
+
+      <div class="sub-section">
+        <h4>💎 お金の使い方の特徴</h4>
+        <ul>${data.money.char.map(s => `<li>${s}</li>`).join('')}</ul>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="warn">⚠️ 失敗しやすいシナリオ</h4>
+        <ul>${data.money.fail.map(s => `<li>${s}</li>`).join('')}</ul>
+      </div>
+
+      <div class="sub-section">
+        <h4>📈 向いている資産形成スタイル</h4>
+        <ul>${data.money.style.map(s => `<li>${s}</li>`).join('')}</ul>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="stress" style="--stress-color:${stress.color};">${stress.emoji} ストレス時の散財パターン（${stress.name}タイプ）</h4>
+        <div class="scenario-box">
+          <div class="scenario-title">💸 ストレス時のお金の動き</div>
+          ${sd.moneyPattern}
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-card" style="animation-delay:0.4s;">
+      <span class="sec-icon">🔋</span>
+      <h3>ストレスからの最速回復法</h3>
+      <div class="sec-sub">${code} × ${stress.name} だから効く方法</div>
+
+      <div class="sub-section">
+        <h4 class="stress" style="--stress-color:${stress.color};">⚡ 今すぐできる回復（24時間以内）</h4>
+        <p>${sd.recovery24h}</p>
+      </div>
+
+      <div class="sub-section">
+        <h4>🌱 中期的な回復戦略（1週間）</h4>
+        <p>${sd.recoveryWeek}</p>
+      </div>
+
+      <div class="sub-section">
+        <h4 class="danger">🚫 やりがちだけど逆効果な回復法</h4>
+        <p>${sd.recoveryAvoid}</p>
+      </div>
+    </div>
+
+    <div class="sec-card" style="animation-delay:0.5s;">
+      <span class="sec-icon">🔮</span>
+      <h3>5年後の自分へのアドバイス</h3>
+      <div class="sec-sub">${code} × ${stress.name} の2つの未来</div>
+
+      <div class="future-grid">
+        <div class="future-item asis">
+          <h5>😔 今のまま進んだ場合</h5>
+          <p>${data.futureAsis} ${sd.futureAsis}</p>
+        </div>
+        <div class="future-item change">
+          <h5>✨ 1つだけ変えた場合</h5>
+          <p>${data.futureChange} ${sd.futureChange}</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="hit-btn" id="hitBtn">✨ 当たってる！</button>
+
+    <div class="share-row">
+      <button class="share-btn copy" id="copyBtn">📋 結果コピー</button>
+      <button class="share-btn x" id="xBtn">𝕏 でシェア</button>
+    </div>
+
+    <div class="cta-card">
+      <h3>💞 友達のタイプと比較する</h3>
+      <p>恋人・友達・家族にも完全版をやってもらって、相性を確かめよう</p>
+      <button class="share-btn copy" onclick="copyText(window.location.href)" style="width:100%;">🔗 このページのURLをコピー</button>
+    </div>
+
+    <button class="retry-btn" id="retryBtn">↺ もう一度診断する</button>
+  `;
+
+  $('resultContent').innerHTML = html;
+  showScreen('result');
+
+  $('hitBtn').addEventListener('click', e => {
+    e.currentTarget.classList.add('activated');
+    e.currentTarget.textContent = '🌟 ありがとう！';
+    starRain();
+  });
+
+  $('copyBtn').addEventListener('click', () => copyText(buildShareText(code, type, stressKey, stress)));
+  $('xBtn').addEventListener('click', () => {
+    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(buildShareText(code, type, stressKey, stress)), '_blank', 'noopener');
+  });
+  $('retryBtn').addEventListener('click', () => {
+    currentQ = 0;
+    Object.keys(scores).forEach(k => scores[k] = 0);
+    showScreen('intro');
+  });
+}
+
+function starRain() {
+  const rain = $('starRain');
+  rain.classList.add('active');
+  rain.innerHTML = '';
+  const stars = ['✨', '⭐', '🌟', '💫', '🔮'];
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'rain-star';
+    s.textContent = stars[Math.floor(Math.random() * stars.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.setProperty('--dur', (1.5 + Math.random() * 2.5) + 's');
+    s.style.animationDelay = (Math.random() * 1.5) + 's';
+    s.style.fontSize = (18 + Math.random() * 18) + 'px';
+    rain.appendChild(s);
+  }
+  setTimeout(() => {
+    rain.classList.remove('active');
+    rain.innerHTML = '';
+  }, 4500);
+}
+
+function buildShareText(code, type, stressKey, stress) {
+  return `MBTI完全版診断したら
+✨ ${code}（${type.name}） × ${stress.emoji}${stress.name}（${stress.subname}） だった🔮
+
+恋愛・仕事・お金・回復法まで全部出た
+無料版より断然深い…
+
+過去のパターン当たりすぎて泣ける
+
+↓気になる人はnoteで（¥500）
+https://example.com/
+
+#MBTI #性格診断 #完全版`;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('📋 コピーしました！');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('📋 コピーしました！'); }
+    catch (err) { showToast('コピーに失敗しました'); }
+    document.body.removeChild(ta);
+  }
+}
+window.copyText = copyText;
+
+let toastTimer;
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+</script>
+
+</body>
+</html>
